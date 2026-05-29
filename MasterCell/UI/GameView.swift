@@ -42,10 +42,10 @@ struct GameView: View {
                 Button("Quitter") { endRun() }
             }
         }
-        .onChange(of: session.engine.phase) { _, phase in
+        .onChange(of: session.engine.phase) { phase in
             handlePhaseChange(phase)
         }
-        .onChange(of: session.lastMove) { _, move in
+        .onChange(of: session.lastMove) { move in
             guard let move else { return }
             if move.scoreGained > 0 {
                 HapticsService.merge()

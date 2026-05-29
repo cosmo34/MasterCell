@@ -11,11 +11,26 @@ Fusionnez des cellules d'énergie, déclenchez des réactions en chaîne, élimi
 
 ## Lancer le projet iOS
 
+### Option A — Xcode (recommandé)
+
 ```bash
-open MasterCell.xcodeproj
+open /Users/cecilecandau/Desktop/BUREAU/APPLI/MasterCell/MasterCell.xcworkspace
 ```
 
-Cible : **MasterCell** → simulateur iPhone ou iPad.
+1. Schéma : **MasterCell**
+2. Destination : un simulateur **iOS 16.4 ou 26.x** (ex. **iPhone 17**, **iPad Pro 13-inch**)
+3. Ne pas choisir « Any iOS Device » ni « My Mac »
+4. Si le menu reste vide : **Product → Clean Build Folder** (⇧⌘K), fermer Xcode, rouvrir le **`.xcworkspace`**
+
+Signing : onglet **Signing & Capabilities** → choisir votre **Team** si Xcode le demande.
+
+### Option B — Script (si Xcode refuse la destination)
+
+```bash
+./Scripts/run-simulator.sh "iPhone 17"
+```
+
+Compile, installe et lance l’app sur le simulateur sans passer par le menu Destination.
 
 Tests unitaires : `Cmd+U` ou :
 
